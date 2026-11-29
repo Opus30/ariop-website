@@ -39,7 +39,14 @@ h3{font-size:1.45rem;line-height:1.25;margin:0 0 8px}
 /* Header and navigation */
 header.top{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px;gap:20px}
+.logo{display:inline-flex;align-items:flex-start;gap:9px;text-decoration:none}
 .logo img{height:34px;width:auto}
+/* "Group" set beside the official wordmark, in the same style as the division logos (never edit the logo file) */
+.logo-group{font-family:var(--sans);font-weight:500;text-transform:uppercase;letter-spacing:.01em;font-size:31px;line-height:1;color:#5C5F8F;margin-top:-2.5px}
+footer .footer-logo{margin-bottom:16px}
+footer .footer-logo img{height:28px;margin:0}
+footer .footer-logo{gap:7px}
+footer .footer-logo .logo-group{font-size:25.5px;color:#C9CBEF;margin-top:-2px}
 .nav{display:flex;align-items:center;gap:30px;margin:0;padding:0;list-style:none}
 .nav a,.nav button{font:inherit;font-size:15px;font-weight:500;text-decoration:none;color:var(--ink);background:none;border:0;padding:0;cursor:pointer}
 .nav a:hover,.nav button:hover,.nav a[aria-current="page"]{color:var(--indigo)}
@@ -178,7 +185,7 @@ a.mail{font-family:var(--serif);font-size:clamp(1.6rem,4.5vw,2.5rem);color:var(-
 /* Footer */
 footer{background:var(--night);color:#B9BBD6;padding:60px 0 40px;font-size:14px}
 footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
-footer .brand img{height:28px;width:auto;margin-bottom:16px}
+footer .brand img{height:28px;width:auto}
 footer p{margin:2px 0}
 footer strong{color:#fff;font-weight:600}
 footer h4{color:#fff;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px;font-weight:600}
@@ -219,6 +226,8 @@ footer .base{border-top:1px solid #33365E;margin-top:40px;padding-top:22px;displ
   .wrap{padding:0 20px}
   header.top .wrap{padding-top:14px;padding-bottom:14px}
   .logo img{height:28px}
+  .logo{gap:7px}
+  .logo .logo-group{font-size:25.5px;margin-top:-2px}
   .row img{height:24px}
   .band b{font-size:21px}
   .grid,.grid.two,.grid.four,.markets,.steps,.steps.four,.values,.stats,.emails{grid-template-columns:1fr}
