@@ -18,7 +18,7 @@ DIVISIONS = [
         slug="data-ai", name="Ariop Data & AI", short="Data & AI", logo="ariop-data-ai.svg",
         menu="Intelligence and consulting", band="Services",
         line="Intelligence that drives decisions.",
-        summary="Data analytics, business intelligence, data engineering, AI and data strategy for growing organisations.",
+        summary="Power BI dashboards, data engineering, data quality and AI for charities and growing companies.",
         launch="Launching 19 December 2026", email="data@ariop.co.uk",
         h1="Intelligence that <em>drives decisions.</em>",
         lead="Ariop Data & AI helps organisations turn their data into clear reporting, better decisions and practical automation, from a one-hour clinic to a longer data partnership.",
@@ -220,9 +220,9 @@ def footer():
 <script src="/site.js" defer></script>'''
 
 
-def page(path, title, description, current, body, og_title=None):
+def page(path, title, description, current, body, og_title=None, raw_title=False):
     url = SITE + path
-    full_title = title if title.startswith("Ariop Group") else f"{title} · Ariop Group"
+    full_title = title if (raw_title or title.startswith("Ariop Group")) else f"{title} · Ariop Group"
     html = f'''<!doctype html>
 <html lang="en-GB">
 <head>
@@ -534,6 +534,122 @@ def build_division(d):
          og_title=f'{d["name"]} · {d["line"]}')
 
 
+# ---------------------------------------------------------------- Data & AI (Bea's own copy, 29 Nov 2026)
+def build_data_ai(d):
+    call = mailto(d["email"], "Free 20-minute call")
+    services = [
+        ("Analytics and BI", "Power BI dashboards and reports for finance, fundraising, sales, HR and operations."),
+        ("Data engineering", "Pipelines, warehouses and Microsoft Fabric, built in SQL and documented."),
+        ("Data science and AI", "Forecasting, segmentation and AI that reads, sorts and summarises your text data."),
+        ("Data quality and governance", "Clean, de-duplicated data with rules that keep it that way, and UK GDPR in mind."),
+        ("Strategy and training", "A clear data roadmap, and live training so your team can carry on without us."),
+    ]
+    starts = [
+        ("Data Health Check", "from £900"),
+        ("Power BI Dashboard", "from £1,350"),
+        ("Automated Reporting", "from £2,200"),
+        ("Data Clinic", "£95", "One hour on one data question."),
+    ]
+    steps = [
+        ("A free 20-minute call", "You don't need to share any data."),
+        ("A written proposal", "With a fixed price, within 3 working days."),
+        ("Delivery in agreed stages", "With a short check-in each week."),
+        ("Handover with documentation", "So you own and understand what we built."),
+    ]
+    svc = "\n".join(f'        <div class="card"><h3>{escape(a)}</h3><p>{escape(b)}</p></div>' for a, b in services)
+    svc += '\n        <div class="card accent"><h3>Not sure where to start?</h3><p style="margin-bottom:16px">Tell us about your data on a free 20-minute call.</p>' \
+           f'<a class="link" style="color:#fff" href="{call}">Book a free call →</a></div>'
+    st = "\n".join(
+        f'        <div class="card"><h3>{escape(x[0])}</h3><p class="price">{escape(x[1])}</p>'
+        + (f'<p>{escape(x[2])}</p>' if len(x) > 2 else '') + '</div>' for x in starts)
+    hw = "\n".join(f'        <li><b>{escape(a)}</b><span>{escape(b)}</span></li>' for a, b in steps)
+    others = [o for o in DIVISIONS if o is not d]
+    other_rows = "\n".join(f"""        <a class="card" href="/{o["slug"]}/" style="text-decoration:none">
+          <span class="tag">{escape(o["band"])}</span><h3>{escape(o["name"])}</h3><p>{escape(o["line"])}</p>
+        </a>""" for o in others)
+    body = f"""  <div class="wrap">
+    <div class="div-hero">
+      <div>
+        <img class="brandmark" src="/assets/{d["logo"]}" alt="{escape(d["name"])}" height="38">
+        <h1>Data and AI services for <em>charities and growing companies.</em></h1>
+        <p class="lead" style="margin-top:22px">We clean your data, automate your reporting and build dashboards and AI tools your team will use. Fixed scope, fixed price, agreed before we start.</p>
+        <div class="btns"><a class="btn" href="{call}">Book a free 20-minute call</a><a class="btn ghost" href="#services">What we do</a></div>
+        <span class="status">{escape(d["launch"])}</span>
+      </div>
+      <div class="panel">
+        <h3>Who we work with</h3>
+        <p style="margin:0 0 18px;color:var(--ink)">Charities and companies in the UK, US and Canada that have outgrown spreadsheets but don't need a full-time data team.</p>
+        <ul>
+          <li><b>Fixed scope, fixed price</b><span>Agreed in writing before we start</span></li>
+          <li><b>Remote</b><span>Working hours that suit the UK, US and Canada</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section class="paper" id="services" aria-labelledby="what-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="what-title">What we <em>do</em></h2>
+        <p>Specialist data and AI work for teams that want clear numbers and less manual reporting.</p>
+      </div>
+      <div class="grid">
+{svc}
+      </div>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="start-title">Ways to <em>start</em></h2>
+        <p>Short jobs are fixed-price projects of 1 hour to 7 days. Larger work, such as a data platform, is delivered in phases you can stop after, or as a 3, 6 or 12 month fixed-term contract. Both are quoted after a call.</p>
+      </div>
+      <div class="grid four">
+{st}
+      </div>
+    </div>
+  </section>
+
+  <section class="paper" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="how-title">How we <em>work</em></h2>
+        <p>Simple, clear steps from first call to handover.</p>
+      </div>
+      <ol class="steps four">
+{hw}
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="about-div-title">
+    <div class="wrap split">
+      <h2 id="about-div-title">About <em>Ariop Data &amp; AI</em></h2>
+      <div class="prose">
+        <p>Ariop Data &amp; AI is a division of Ariop Group Limited, a UK technology group. Build. Innovate. Create. Scale.</p>
+      </div>
+    </div>
+  </section>
+
+{callout("Book a free 20-minute call", "No data needed. Email data@ariop.co.uk and we will reply as soon as we can.", ("Book a free call", call), ("All contact options", "/contact/"))}
+
+  <section aria-labelledby="group-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="group-title">Part of <em>Ariop Group</em></h2>
+        <p>Ariop Data &amp; AI is one of five divisions of Ariop Group Limited, sharing one brand, one set of tools and one standard of quality.</p>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+{other_rows}
+      </div>
+    </div>
+  </section>"""
+    page("/data-ai/", "Ariop Data & AI | Power BI, data engineering and AI services",
+         "Data and AI services for charities and growing companies: Power BI dashboards, data engineering, data quality and AI automation. Fixed scope, fixed price.",
+         d["slug"], body, raw_title=True)
+
+
 # ---------------------------------------------------------------- Contact
 def build_contact():
     rows = [("General enquiries", "hello@ariop.co.uk")] + [(d["name"], d["email"]) for d in DIVISIONS] + [
@@ -630,7 +746,10 @@ if __name__ == "__main__":
     build_home()
     build_about()
     for d in DIVISIONS:
-        build_division(d)
+        if d["slug"] == "data-ai":
+            build_data_ai(d)
+        else:
+            build_division(d)
     build_contact()
     build_privacy()
     build_404()
