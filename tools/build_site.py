@@ -385,7 +385,7 @@ def build_about():
     <div class="page-hero">
       <p class="eyebrow">About us</p>
       <h1>One group, built to <em>turn ideas into lasting value.</em></h1>
-      <p class="lead">Ariop Group is a diversified, technology-led holding and operating group. We build and run specialist businesses across data, software, digital products, media and commerce, under one brand and one standard.</p>
+      <p class="lead">ARIOP Group is a diversified, technology-led business group operating across data, software, digital products, media and commerce. Through five specialist divisions, we turn ideas into innovative products, services and experiences for a global market.</p>
     </div>
   </div>
 
