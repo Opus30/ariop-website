@@ -1,0 +1,638 @@
+#!/usr/bin/env python3
+"""Builds the static pages of ariop.co.uk from the content below.
+
+Run from the repository root:  python3 tools/build_site.py
+It rewrites index.html, 404.html, about/, contact/, privacy/, the five
+division folders and sitemap.xml. Shared styles live in styles.css.
+"""
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://ariop.co.uk"
+UPDATED = "2026-11-29"
+LINKEDIN = "https://www.linkedin.com/company/ariopgroup"
+
+DIVISIONS = [
+    dict(
+        slug="data-ai", name="Ariop Data & AI", short="Data & AI", logo="ariop-data-ai.svg",
+        menu="Intelligence and consulting", band="Services",
+        line="Intelligence that drives decisions.",
+        summary="Data analytics, business intelligence, data engineering, AI and data strategy for growing organisations.",
+        launch="Launching 19 December 2026", email="data@ariop.co.uk",
+        h1="Intelligence that <em>drives decisions.</em>",
+        lead="Ariop Data & AI helps organisations turn their data into clear reporting, better decisions and practical automation, from a one-hour clinic to a longer data partnership.",
+        cta=("Book a consultation", "Ariop Data & AI consultation"), cta2=("See our services", "#services"),
+        panel_title="At a glance",
+        panel=[("Who we help", "Charities, small and medium businesses and growing companies"),
+               ("How we work", "Fixed-scope packages or fixed-term data partnerships"),
+               ("Where", "Remote, for the UK, US and Canada")],
+        what_title="Services", what_intro="Specialist data and AI work, scoped clearly before it starts.",
+        what=[("Analytics and BI", "Power BI dashboards and reports that show what is happening and why."),
+              ("Data engineering", "Pipelines, SQL, data warehousing and Microsoft Fabric, built to be reliable."),
+              ("Reporting automation", "Replace manual spreadsheets with reports that refresh themselves."),
+              ("Data science and AI", "Forecasting, machine learning and AI-driven analytics with a clear business purpose."),
+              ("Architecture and governance", "Data models, quality checks and governance that keep your numbers trustworthy."),
+              ("Strategy and training", "Data strategy, roadmaps and training so your team can carry the work forward.")],
+        ways_title="Ways to work with us",
+        ways=[("Data Clinic", "A focused one-hour session to unblock a report, a model or a question."),
+              ("Data Health Check", "A short review of your data, reporting and tools, with a prioritised plan."),
+              ("Power BI Dashboard", "A dashboard designed, built and handed over in a few days."),
+              ("Automated Reporting", "Your recurring reports, automated end to end."),
+              ("Data Partner", "Ongoing specialist support on a fixed-term contract of 3 to 12 months.")],
+        ways_note="Every engagement has a fixed scope agreed in writing before work starts. Ask us for a quote.",
+    ),
+    dict(
+        slug="labs", name="Ariop Labs", short="Labs", logo="ariop-labs.svg",
+        menu="Software and innovation", band="Software",
+        line="Technology that solves problems.",
+        summary="SaaS products, AI-powered tools and workflow automation that save people time.",
+        launch="First product launching 19 December 2026", email="labs@ariop.co.uk",
+        h1="Technology that <em>solves problems.</em>",
+        lead="Ariop Labs builds software products, AI-powered tools and automations that make everyday work simpler for small businesses, charities and professionals.",
+        cta=("Join early access", "Ariop Labs early access"), cta2=("What we build", "#services"),
+        panel_title="At a glance",
+        panel=[("Who it is for", "Small and medium businesses, charities and professionals"),
+               ("What we make", "Subscription software and AI tools"),
+               ("First product", "A reporting tool, in pilot for December 2026")],
+        what_title="What we build", what_intro="Products that start from real problems we see in the work of the wider group.",
+        what=[("SaaS products", "Subscription software for business and productivity tasks."),
+              ("AI-powered tools", "Practical AI that handles repetitive work, safely and transparently."),
+              ("Workflow automation", "Integrations that connect the tools a business already uses."),
+              ("Web and mobile apps", "Simple, focused apps that do one job well."),
+              ("Internal tools", "Software that powers the other Ariop divisions."),
+              ("Software licensing", "Our tools, licensed for teams and organisations.")],
+        ways_title="How our products come to life",
+        ways=[("Spot the problem", "Many ideas start as repeat requests from Data & AI clients or Digital customers."),
+              ("Build and test", "We build a focused first version and test it with early users."),
+              ("Launch and improve", "Products launch on subscription and improve with feedback.")],
+        ways_note="Want to try our first product before it launches? Join the early access list.",
+        steps=True,
+    ),
+    dict(
+        slug="digital", name="Ariop Digital", short="Digital", logo="ariop-digital.svg",
+        menu="Digital products", band="Products",
+        line="Products for everyday life.",
+        summary="Templates, planners, printables and digital downloads for work, home and learning.",
+        launch="Launching 19 December 2026", email="digital@ariop.co.uk",
+        h1="Products for <em>everyday life.</em>",
+        lead="Ariop Digital creates well-designed templates, planners, printables and guides that help people organise their work, home and learning.",
+        cta=("Get launch updates", "Ariop Digital launch updates"), cta2=("Browse the range", "#services"),
+        panel_title="At a glance",
+        panel=[("Who it is for", "Individuals, professionals, small businesses and educators"),
+               ("Formats", "Instant downloads in A4 and US Letter"),
+               ("Where to buy", "Online marketplaces and our own shop, from launch")],
+        what_title="The range", what_intro="Instant downloads, ready to use straight away.",
+        what=[("Planners and journals", "Daily, weekly and goal planners to stay organised."),
+              ("Excel and business templates", "Budgets, trackers and business documents that do the maths for you."),
+              ("Canva templates", "Editable designs for social posts, presentations and documents."),
+              ("Printable worksheets", "Learning activities for home and the classroom."),
+              ("Colouring and activity books", "Printable fun for children, including original characters."),
+              ("Ebooks and guides", "Practical how-to guides on productivity and business.")],
+        ways_title="Custom work",
+        ways=[("Bespoke templates", "Need a template made for your business? We also take custom Excel and Canva work.")],
+        ways_note="Email us to discuss a custom template.",
+        single_way=True,
+    ),
+    dict(
+        slug="studios", name="Ariop Studios", short="Studios", logo="ariop-studios.svg",
+        menu="Media and entertainment", band="Media",
+        line="Stories that inspire.",
+        summary="Children's animation, short dramas, books and publishing, and YouTube content.",
+        launch="Launching 18 December 2026", email="studios@ariop.co.uk",
+        h1="Stories that <em>inspire.</em>",
+        lead="Ariop Studios creates original characters and stories for children and families, told through animation, books and online video.",
+        cta=("Partnerships and licensing", "Ariop Studios partnerships"), cta2=("What we create", "#services"),
+        panel_title="At a glance",
+        panel=[("Who it is for", "Children, parents and educators"),
+               ("Our first series", "Pip and Friends, a 3D animated series, Season 1 in production"),
+               ("Where to watch and read", "YouTube and Amazon, from launch")],
+        what_title="What we create", what_intro="Original stories and characters, owned and developed in-house.",
+        what=[("Children's animation", "Pip and Friends, our original 3D animated series for young children."),
+              ("Short dramas", "Short-form drama series made for online audiences."),
+              ("Books and publishing", "Children's books, ebooks and colouring books."),
+              ("YouTube and digital media", "Video channels for children and families."),
+              ("Original characters and IP", "Characters that grow across shows, books and products."),
+              ("Licensing", "Opportunities to bring our characters to partners' products.")],
+        ways_title="Working with Ariop Studios",
+        ways=[("Licensing and merchandise", "Bring our characters to your products."),
+              ("Sponsorship", "Family-friendly brand partnerships that respect young audiences."),
+              ("Education", "Resources for schools, nurseries and educators.")],
+        ways_note="Email us about partnerships, licensing or education.",
+    ),
+    dict(
+        slug="store", name="Ariop Store", short="Store", logo="ariop-store.svg",
+        menu="Retail and ecommerce", band="Ecommerce",
+        line="Products designed for living.",
+        summary="Home organisation and lifestyle products, sold through leading online marketplaces.",
+        launch="Launching 18 December 2026", email="store@ariop.co.uk",
+        h1="Products designed <em>for living.</em>",
+        lead="Ariop Store brings practical, good-looking products for the home and office to customers through leading online marketplaces, starting in the UK.",
+        cta=("Get launch updates", "Ariop Store launch updates"), cta2=("What we sell", "#services"),
+        panel_title="At a glance",
+        panel=[("First range", "Home organisation"),
+               ("Where to buy", "Amazon UK first, then our own store"),
+               ("Trade", "Wholesale enquiries welcome")],
+        what_title="What we sell", what_intro="A focused range that grows carefully, one well-chosen product at a time.",
+        what=[("Home organisation", "Practical storage and organisers for every room."),
+              ("Lifestyle products", "Everyday items chosen for quality and value."),
+              ("Stationery and office", "Branded stationery and office supplies."),
+              ("Own-brand products", "Products designed and sold under our own brands."),
+              ("Character merchandise", "Products featuring Ariop Studios characters, in future."),
+              ("Wholesale", "Supply for retailers and businesses.")],
+        ways_title="Work with Ariop Store",
+        ways=[("Retailers and wholesale", "Stock our products in your shop."),
+              ("Suppliers", "Manufacturers and suppliers can introduce their products to us."),
+              ("Customers", "Questions about an order? Email us and we will help.")],
+        ways_note="Email us about wholesale, supply or an order.",
+    ),
+]
+
+NAV_PAGES = {"home": "/", "about": "/about/", "contact": "/contact/"}
+
+
+def mailto(email, subject):
+    return f"mailto:{email}?subject={escape(subject.replace(' ', '%20').replace('&', '%26'))}"
+
+
+def header(current):
+    def cur(key):
+        return ' aria-current="page"' if current == key else ""
+    items = "\n".join(
+        f'          <li><a href="/{d["slug"]}/"{cur(d["slug"])}><b>{escape(d["name"])}</b><span>{escape(d["menu"])}</span></a></li>'
+        for d in DIVISIONS)
+    return f'''<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Ariop Group home"><img src="/assets/ariop-logo.svg" alt="Ariop" width="102" height="34"></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <ul class="nav" id="site-nav">
+      <li><a href="/"{cur("home")}>Home</a></li>
+      <li><a href="/about/"{cur("about")}>About us</a></li>
+      <li class="has-menu">
+        <button type="button" aria-expanded="false" aria-haspopup="true">Our businesses</button>
+        <ul class="menu">
+{items}
+        </ul>
+      </li>
+      <li><a href="/contact/"{cur("contact")}>Contact</a></li>
+      <li><a class="cta" href="/contact/">Work with us</a></li>
+    </ul>
+  </div>
+</header>'''
+
+
+def footer():
+    divs = "\n".join(f'          <li><a href="/{d["slug"]}/">{escape(d["name"])}</a></li>' for d in DIVISIONS)
+    return f'''<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div class="brand">
+        <img src="/assets/ariop-logo-white.svg" alt="Ariop" width="84" height="28">
+        <p><strong>Ariop Group Limited</strong></p>
+        <p>Build. Innovate. Create. Scale.</p>
+        <p style="margin-top:14px">Registered in England and Wales. Company number 17598005.</p>
+        <p>Registered office: 71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom.</p>
+      </div>
+      <div>
+        <h4>Our businesses</h4>
+        <ul>
+{divs}
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="mailto:hello@ariop.co.uk">hello@ariop.co.uk</a></li>
+          <li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li>
+          <li><a href="/privacy/">Privacy notice</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="base">
+      <p>&copy; <span id="yr">2026</span> Ariop Group Limited. All rights reserved.</p>
+      <p>Divisions launch in December 2026.</p>
+    </div>
+  </div>
+</footer>
+<script src="/site.js" defer></script>'''
+
+
+def page(path, title, description, current, body, og_title=None):
+    url = SITE + path
+    full_title = title if title.startswith("Ariop Group") else f"{title} · Ariop Group"
+    html = f'''<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(full_title)}</title>
+<meta name="description" content="{escape(description)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ariop Group">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{escape(og_title or full_title)}">
+<meta property="og:description" content="{escape(description)}">
+<meta property="og:image" content="{SITE}/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#23277A">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+{header(current)}
+
+<main id="main">
+{body}
+</main>
+
+{footer()}
+</body>
+</html>
+'''
+    out = ROOT / path.lstrip("/")
+    if path.endswith("/"):
+        out = out / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+
+
+def callout(title, text, primary, secondary=None):
+    sec = f'<a class="btn ghost" href="{secondary[1]}">{escape(secondary[0])}</a>' if secondary else ""
+    return f'''  <section class="tight">
+    <div class="wrap">
+      <div class="callout">
+        <div><h2>{title}</h2><p>{escape(text)}</p></div>
+        <div class="btns"><a class="btn" href="{primary[1]}">{escape(primary[0])}</a>{sec}</div>
+      </div>
+    </div>
+  </section>'''
+
+
+# ---------------------------------------------------------------- Home
+def build_home():
+    rows = "\n".join(f'''        <li class="row">
+          <span class="n" aria-hidden="true">0{i}</span>
+          <img src="/assets/{d["logo"]}" alt="{escape(d["name"])}" height="30">
+          <p><b>{escape(d["line"])}</b>{escape(d["summary"])}</p>
+          <a class="link" href="/{d["slug"]}/">Explore division →</a>
+        </li>''' for i, d in enumerate(DIVISIONS, 1))
+    body = f'''  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Build. Innovate. Create. Scale.</p>
+        <h1>Turning ideas into <em>lasting value.</em></h1>
+      </div>
+      <div>
+        <p class="lead">Five specialist divisions. One shared vision. Ariop Group is a technology-led group building innovative businesses across data, software, digital products, media and commerce.</p>
+        <div class="btns"><a class="btn" href="#businesses">Explore our businesses</a><a class="btn ghost" href="/about/">About Ariop</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" aria-label="What we do">
+    <ul class="wrap">
+      <li><b>Data &amp; AI</b><span>Intelligence and consulting</span></li>
+      <li><b>Labs</b><span>Software and innovation</span></li>
+      <li><b>Digital · Studios</b><span>Products and media</span></li>
+      <li><b>Store</b><span>Retail and ecommerce</span></li>
+    </ul>
+  </div>
+
+  <section id="businesses" aria-labelledby="businesses-title">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="kicker"><span class="num">01</span><span class="eyebrow">Our businesses</span></div>
+        <h2 id="businesses-title">Five divisions. <em>One shared vision.</em></h2></div>
+        <p>Each division is a focused brand with its own customers. Together they share one standard of quality, one set of tools and one way of working. All five launch in December 2026.</p>
+      </div>
+      <ol class="divs">
+{rows}
+      </ol>
+    </div>
+  </section>
+
+  <section class="paper" aria-labelledby="group-title">
+    <div class="wrap split">
+      <div>
+        <div class="kicker"><span class="num">02</span><span class="eyebrow">About the group</span></div>
+        <h2 id="group-title">Independent businesses. <em>Connected by purpose.</em></h2>
+        <div class="stats" style="margin-top:44px">
+          <div class="stat"><b>5</b><span>Specialist divisions</span></div>
+          <div class="stat"><b>3</b><span>Target markets</span></div>
+        </div>
+      </div>
+      <div class="prose">
+        <p>Ariop Group (pronounced AR-ee-op) is a diversified, technology-led holding and operating group registered in England and Wales.</p>
+        <p>Our divisions are built to strengthen each other. Problems we solve for Data &amp; AI clients become Digital templates and Labs software. Characters from Studios become books, printables and products. Every division shares the same brand, technology and standards, so ideas and customers move easily between them.</p>
+        <p><a class="link" href="/about/">Our mission, vision and values →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="markets-title">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="kicker"><span class="num">03</span><span class="eyebrow">International markets</span></div>
+        <h2 id="markets-title">Built with a <em>global perspective.</em></h2></div>
+        <p>We are based in the United Kingdom and build for customers in three target markets from day one, with local currencies and working hours that suit each one.</p>
+      </div>
+      <div class="markets">
+        <div class="market"><span class="code">UK</span><h3>United Kingdom</h3><p>Our home market and registered base.</p></div>
+        <div class="market"><span class="code">US</span><h3>United States</h3><p>Services, software, digital products and media.</p></div>
+        <div class="market"><span class="code">CA</span><h3>Canada</h3><p>Services, software, digital products and media.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper contact-center" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-title">Let's build something <em>meaningful.</em></h2>
+      <p>Business enquiries, partnerships and customer support.</p>
+      <a class="mail" href="mailto:hello@ariop.co.uk">hello@ariop.co.uk</a>
+      <p style="margin-top:22px;font-size:15px">Or see <a class="link" href="/contact/">all contact options</a> and follow us on <a class="link" href="{LINKEDIN}" rel="noopener">LinkedIn</a>.</p>
+    </div>
+  </section>'''
+    page("/", "Ariop Group Limited · Turning ideas into lasting value",
+         "Ariop Group is a technology-led group of five divisions: Data & AI, Labs, Digital, Studios and Store, building for the UK, US and Canada.",
+         "home", body, og_title="Ariop Group · Turning ideas into lasting value")
+
+
+# ---------------------------------------------------------------- About
+def build_about():
+    values = [("Innovation", "Continuously exploring better solutions."),
+              ("Integrity", "Operating with honesty and accountability."),
+              ("Excellence", "Maintaining high standards across our businesses."),
+              ("Global thinking", "Building beyond geographical boundaries."),
+              ("Creativity", "Turning imagination into meaningful experiences."),
+              ("Growth", "Creating sustainable, long-term value.")]
+    vals = "\n".join(f'        <div class="value"><span class="n">0{i}</span><h3>{v}</h3><p>{t}</p></div>'
+                     for i, (v, t) in enumerate(values, 1))
+    cards = "\n".join(f'''        <a class="card" href="/{d["slug"]}/" style="text-decoration:none">
+          <span class="tag">{escape(d["band"])}</span>
+          <h3>{escape(d["name"])}</h3>
+          <p>{escape(d["summary"])}</p>
+        </a>''' for d in DIVISIONS)
+    body = f'''  <div class="wrap">
+    <div class="page-hero">
+      <p class="eyebrow">About us</p>
+      <h1>One group, built to <em>turn ideas into lasting value.</em></h1>
+      <p class="lead">Ariop Group is a diversified, technology-led holding and operating group. We build and run specialist businesses across data, software, digital products, media and commerce, under one brand and one standard.</p>
+    </div>
+  </div>
+
+  <section class="paper" aria-labelledby="purpose-title">
+    <div class="wrap">
+      <div class="head"><h2 id="purpose-title">Our <em>purpose</em></h2><p>What we are here to do, and where we are heading.</p></div>
+      <div class="grid two">
+        <div class="card"><span class="tag">Mission</span><h3>Why we exist</h3><p>To create accessible, intelligent and innovative solutions that improve how people work, live, learn and connect.</p></div>
+        <div class="card accent"><span class="tag" style="background:#fff">Vision</span><h3>Where we are going</h3><p>To become a globally recognised multi-sector group that turns ideas into valuable businesses through technology, creativity and entrepreneurship.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="values-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="values-title">Our <em>values</em></h2>
+        <p>Six principles guide how every Ariop business works with customers, partners and each other.</p>
+      </div>
+      <div class="values">
+{vals}
+      </div>
+    </div>
+  </section>
+
+  <section class="paper" aria-labelledby="model-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="model-title">How the group <em>works</em></h2>
+        <p>Ariop Group Limited is one company with five divisions. Each division is a focused brand with its own customers, while the group provides shared brand, technology, finance and standards.</p>
+      </div>
+      <ol class="steps">
+        <li><b>Shared foundations</b><span>One brand, one set of tools and one standard of quality across every division.</span></li>
+        <li><b>Connected ideas</b><span>Client problems become products, and characters become books and merchandise.</span></li>
+        <li><b>Built to scale</b><span>Divisions can grow into their own businesses as each one proves itself.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="divs-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="divs-title">Our <em>businesses</em></h2>
+        <p>All five divisions launch in December 2026.</p>
+      </div>
+      <div class="grid">
+{cards}
+        <div class="card accent"><h3>Work with us</h3><p style="margin-bottom:16px">Enquiries, partnerships and support.</p><a class="link" style="color:#fff" href="/contact/">Contact us →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper" aria-labelledby="facts-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="facts-title">Company <em>information</em></h2>
+        <p class="muted" style="margin-top:14px">Ariop Group Limited is a private limited company registered with Companies House.</p>
+      </div>
+      <table class="facts">
+        <tr><th scope="row">Company name</th><td>Ariop Group Limited</td></tr>
+        <tr><th scope="row">Company number</th><td>17598005</td></tr>
+        <tr><th scope="row">Registered in</th><td>England and Wales</td></tr>
+        <tr><th scope="row">Incorporated</th><td>24 November 2026</td></tr>
+        <tr><th scope="row">Registered office</th><td>71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom</td></tr>
+        <tr><th scope="row">Target markets</th><td>United Kingdom, United States and Canada</td></tr>
+        <tr><th scope="row">Contact</th><td><a class="link" href="mailto:hello@ariop.co.uk">hello@ariop.co.uk</a></td></tr>
+      </table>
+    </div>
+  </section>
+
+{callout("Let's build something <em style='color:#fff'>together.</em>", "Tell us what you are working on and the right division will get back to you.", ("Contact us", "/contact/"), ("Explore our businesses", "/#businesses"))}'''
+    body = body.replace("<em style='color:#fff'>", '<em style="color:#FFB3A3">')
+    page("/about/", "About us", "Ariop Group's mission, vision, values and how the group works.", "about", body)
+
+
+# ---------------------------------------------------------------- Divisions
+def build_division(d):
+    panel = "\n".join(f'          <li><b>{escape(a)}</b><span>{escape(b)}</span></li>' for a, b in d["panel"])
+    what = "\n".join(f'        <div class="card"><h3>{escape(a)}</h3><p>{escape(b)}</p></div>' for a, b in d["what"])
+    if d.get("steps"):
+        ways = '<ol class="steps">\n' + "\n".join(
+            f'        <li><b>{escape(a)}</b><span>{escape(b)}</span></li>' for a, b in d["ways"]) + "\n      </ol>"
+    else:
+        cls = "grid two" if d.get("single_way") else "grid"
+        ways = f'<div class="{cls}">\n' + "\n".join(
+            f'        <div class="card"><h3>{escape(a)}</h3><p>{escape(b)}</p></div>' for a, b in d["ways"]) + "\n      </div>"
+    others = [o for o in DIVISIONS if o is not d]
+    other_rows = "\n".join(f'''        <a class="card" href="/{o["slug"]}/" style="text-decoration:none">
+          <span class="tag">{escape(o["band"])}</span><h3>{escape(o["name"])}</h3><p>{escape(o["line"])}</p>
+        </a>''' for o in others)
+    cta_href = mailto(d["email"], d["cta"][1])
+    body = f'''  <div class="wrap">
+    <div class="div-hero">
+      <div>
+        <img class="brandmark" src="/assets/{d["logo"]}" alt="{escape(d["name"])}" height="38">
+        <h1>{d["h1"]}</h1>
+        <p class="lead" style="margin-top:22px">{escape(d["lead"])}</p>
+        <div class="btns"><a class="btn" href="{cta_href}">{escape(d["cta"][0])}</a><a class="btn ghost" href="{d["cta2"][1]}">{escape(d["cta2"][0])}</a></div>
+        <span class="status">{escape(d["launch"])}</span>
+      </div>
+      <div class="panel">
+        <h3>{escape(d["panel_title"])}</h3>
+        <ul>
+{panel}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section class="paper" id="services" aria-labelledby="what-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="what-title">{escape(d["what_title"])}</h2>
+        <p>{escape(d["what_intro"])}</p>
+      </div>
+      <div class="grid">
+{what}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ways-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="ways-title">{escape(d["ways_title"])}</h2>
+        <p>{escape(d["ways_note"])}</p>
+      </div>
+      {ways}
+    </div>
+  </section>
+
+{callout(escape(d["cta"][0]), f'Email {d["email"]} and we will reply as soon as we can.', (d["cta"][0], cta_href), ("All contact options", "/contact/"))}
+
+  <section aria-labelledby="group-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="group-title">Part of <em>Ariop Group</em></h2>
+        <p>{escape(d["name"])} is one of five divisions of Ariop Group Limited, sharing one brand, one set of tools and one standard of quality.</p>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+{other_rows}
+      </div>
+    </div>
+  </section>'''
+    page(f'/{d["slug"]}/', d["name"], f'{d["name"]}: {d["summary"]} Part of Ariop Group.', d["slug"], body,
+         og_title=f'{d["name"]} · {d["line"]}')
+
+
+# ---------------------------------------------------------------- Contact
+def build_contact():
+    rows = [("General enquiries", "hello@ariop.co.uk")] + [(d["name"], d["email"]) for d in DIVISIONS] + [
+        ("Customer support", "support@ariop.co.uk"), ("Invoices and accounts", "accounts@ariop.co.uk"),
+        ("Legal and data protection", "legal@ariop.co.uk")]
+    emails = "\n".join(f'        <div><span>{escape(a)}</span><a href="mailto:{b}">{b}</a></div>' for a, b in rows)
+    body = f'''  <div class="wrap">
+    <div class="page-hero">
+      <p class="eyebrow">Contact</p>
+      <h1>Let's build something <em>meaningful.</em></h1>
+      <p class="lead">For enquiries, partnerships or customer support, email the team that fits best and we will reply as soon as we can. We work with customers in the UK, US and Canada.</p>
+      <a class="mail" href="mailto:hello@ariop.co.uk">hello@ariop.co.uk</a>
+    </div>
+  </div>
+
+  <section class="paper" aria-labelledby="emails-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="emails-title">Find the <em>right team</em></h2>
+        <p>Every address reaches the Ariop team. Choosing the right one helps us reply faster.</p>
+      </div>
+      <div class="emails">
+{emails}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="company-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="company-title">Company <em>details</em></h2>
+      </div>
+      <div class="prose">
+        <p><strong style="color:var(--ink)">Ariop Group Limited</strong><br>Registered in England and Wales. Company number 17598005.</p>
+        <p>Registered office: 71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom. This is a postal address; we do not receive visitors.</p>
+        <p>Follow us on <a class="link" href="{LINKEDIN}" rel="noopener">LinkedIn</a>.</p>
+      </div>
+    </div>
+  </section>'''
+    page("/contact/", "Contact", "Contact Ariop Group and its divisions: Data & AI, Labs, Digital, Studios and Store.", "contact", body)
+
+
+# ---------------------------------------------------------------- Privacy
+def build_privacy():
+    body = '''  <div class="wrap">
+    <div class="page-hero">
+      <p class="eyebrow">Privacy notice</p>
+      <h1>How we handle <em>your information</em></h1>
+      <p class="lead">Last updated: 29 November 2026.</p>
+    </div>
+    <div class="legal" style="padding-bottom:100px">
+      <h2>Who we are</h2>
+      <p>Ariop Group Limited (company number 17598005, registered office 71-75 Shelton Street, Covent Garden, London WC2H 9JQ) is the data controller for personal information you send us through this website or by email. This notice covers all Ariop divisions: Data &amp; AI, Labs, Digital, Studios and Store.</p>
+      <h2>What we collect</h2>
+      <p>This website does not use cookies, analytics, third-party fonts or contact forms. If you email us, we receive your name, email address and anything you choose to include.</p>
+      <h2>Why we use it</h2>
+      <p>To reply to your enquiry and, if you become a customer, to provide our products and services. Our lawful basis is legitimate interests or the performance of a contract.</p>
+      <h2>Who we share it with</h2>
+      <p>Only service providers who help us run the business (for example our email provider), and only as needed. We never sell personal information. Some providers may store data outside the UK, in which case appropriate safeguards apply.</p>
+      <h2>How long we keep it</h2>
+      <p>Enquiry emails for up to 2 years; customer records for as long as the law requires (normally 6 years for financial records).</p>
+      <h2>Your rights</h2>
+      <p>You can ask to see, correct or delete your information, or object to how we use it, by emailing <a href="mailto:legal@ariop.co.uk">legal@ariop.co.uk</a>. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>.</p>
+      <h2>Hosting</h2>
+      <p>This website is hosted by GitHub Pages, which may log visitors' IP addresses for security purposes.</p>
+      <h2>Changes</h2>
+      <p>We will update this notice when our services change, for example when shops or sign-up forms go live, and change the date above.</p>
+    </div>
+  </div>'''
+    page("/privacy/", "Privacy notice", "How Ariop Group Limited handles personal information.", "privacy", body)
+
+
+def build_404():
+    body = '''  <div class="wrap">
+    <div class="page-hero" style="padding-bottom:120px">
+      <p class="eyebrow">Page not found</p>
+      <h1>This page <em>doesn't exist.</em></h1>
+      <p class="lead">The link may be old or mistyped.</p>
+      <div class="btns"><a class="btn" href="/">Go to the homepage</a><a class="btn ghost" href="/contact/">Contact us</a></div>
+    </div>
+  </div>'''
+    page("/404.html", "Page not found", "This page could not be found.", "", body)
+
+
+def build_sitemap():
+    paths = ["/", "/about/"] + [f'/{d["slug"]}/' for d in DIVISIONS] + ["/contact/", "/privacy/"]
+    urls = "\n".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{UPDATED}</lastmod></url>" for p in paths)
+    (ROOT / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
+        encoding="utf-8")
+
+
+if __name__ == "__main__":
+    build_home()
+    build_about()
+    for d in DIVISIONS:
+        build_division(d)
+    build_contact()
+    build_privacy()
+    build_404()
+    build_sitemap()
+    print("Built", len(DIVISIONS) + 6, "pages")
