@@ -103,7 +103,8 @@ section.tight{padding-top:0}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .grid.two{grid-template-columns:repeat(2,1fr)}
 .grid.four,.steps.four{grid-template-columns:repeat(4,1fr)}
-.card p.price{font-family:var(--serif);font-size:1.6rem;color:var(--indigo);margin:2px 0 8px}
+.card p.price span{white-space:nowrap}
+.card p.price{font-family:var(--serif);font-size:1.3rem;line-height:1.35;color:var(--indigo);margin:2px 0 8px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px}
 section.paper .card{background:var(--bg)}
 section.paper .card.accent,.card.accent{background:var(--indigo)}

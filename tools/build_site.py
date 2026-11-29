@@ -545,10 +545,10 @@ def build_data_ai(d):
         ("Strategy and training", "A clear data roadmap, and live training so your team can carry on without us."),
     ]
     starts = [
-        ("Data Health Check", "from £900"),
-        ("Power BI Dashboard", "from £1,350"),
-        ("Automated Reporting", "from £2,200"),
-        ("Data Clinic", "£95", "One hour on one data question."),
+        ("Data Health Check", "from £900 / $1,400 / C$1,800"),
+        ("Power BI Dashboard", "from £1,350 / $2,100 / C$2,700"),
+        ("Automated Reporting", "from £2,200 / $3,200 / C$4,000"),
+        ("Data Clinic", "£95 / $150 / C$195", "One hour on one data question."),
     ]
     steps = [
         ("A free 20-minute call", "You don't need to share any data."),
@@ -560,7 +560,7 @@ def build_data_ai(d):
     svc += '\n        <div class="card accent"><h3>Not sure where to start?</h3><p style="margin-bottom:16px">Tell us about your data on a free 20-minute call.</p>' \
            f'<a class="link" style="color:#fff" href="{call}">Book a free call →</a></div>'
     st = "\n".join(
-        f'        <div class="card"><h3>{escape(x[0])}</h3><p class="price">{escape(x[1])}</p>'
+        f'        <div class="card"><h3>{escape(x[0])}</h3><p class="price">' + '&nbsp;/ '.join(f'<span>{escape(v)}</span>' for v in x[1].split(' / ')) + '</p>'
         + (f'<p>{escape(x[2])}</p>' if len(x) > 2 else '') + '</div>' for x in starts)
     hw = "\n".join(f'        <li><b>{escape(a)}</b><span>{escape(b)}</span></li>' for a, b in steps)
     others = [o for o in DIVISIONS if o is not d]
