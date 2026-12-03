@@ -18,6 +18,12 @@
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
+      if (toggle && nav && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = 'Menu';
+        toggle.focus();
+      }
       document.querySelectorAll('.has-menu.open').forEach(function (li) {
         li.classList.remove('open');
         li.querySelector('button').setAttribute('aria-expanded', 'false');

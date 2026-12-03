@@ -98,7 +98,7 @@ DIVISIONS = [
         slug="studios", name="Ariop Studios", short="Studios", logo="ariop-studios.svg",
         menu="Media and entertainment", band="Media",
         line="Stories that inspire.",
-        summary="Children's animation, short dramas, books and publishing, and YouTube content.",
+        summary="Children’s animation, short dramas, books and publishing, and YouTube content.",
         launch="Launching 18 December 2026", email="studios@ariop.co.uk",
         h1="Stories that <em>inspire.</em>",
         lead="Ariop Studios creates original characters and stories for children and families, told through animation, books and online video.",
@@ -108,12 +108,12 @@ DIVISIONS = [
                ("Our first series", "Pip and Friends, a 3D animated series, Season 1 in production"),
                ("Where to watch and read", "YouTube and Amazon, from launch")],
         what_title="What we create", what_intro="Original stories and characters, owned and developed in-house.",
-        what=[("Children's animation", "Pip and Friends, our original 3D animated series for young children."),
+        what=[("Children’s animation", "Pip and Friends, our original 3D animated series for young children."),
               ("Short dramas", "Short-form drama series made for online audiences."),
-              ("Books and publishing", "Children's books, ebooks and colouring books."),
+              ("Books and publishing", "Children’s books, ebooks and colouring books."),
               ("YouTube and digital media", "Video channels for children and families."),
               ("Original characters and IP", "Characters that grow across shows, books and products."),
-              ("Licensing", "Opportunities to bring our characters to partners' products.")],
+              ("Licensing", "Opportunities to bring our characters to partners’ products.")],
         ways_title="Working with Ariop Studios",
         ways=[("Licensing and merchandise", "Bring our characters to your products."),
               ("Sponsorship", "Family-friendly brand partnerships that respect young audiences."),
@@ -182,6 +182,15 @@ def header(current):
 </header>'''
 
 
+# Width of an official division logo at a given height, from its SVG viewBox (avoids layout shift).
+LOGO_RATIO = {"ariop-data-ai.svg": 862.3, "ariop-labs.svg": 625.7, "ariop-digital.svg": 762.3,
+              "ariop-studios.svg": 812.7, "ariop-store.svg": 701.9}
+
+
+def logo_w(d, h):
+    return round(LOGO_RATIO[d["logo"]] / 110.8 * h)
+
+
 def footer():
     divs = "\n".join(f'          <li><a href="/{d["slug"]}/">{escape(d["name"])}</a></li>' for d in DIVISIONS)
     return f'''<footer>
@@ -195,13 +204,13 @@ def footer():
         <p>Registered office: 71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom.</p>
       </div>
       <div>
-        <h4>Our businesses</h4>
+        <h2>Our businesses</h2>
         <ul>
 {divs}
         </ul>
       </div>
       <div>
-        <h4>Company</h4>
+        <h2>Company</h2>
         <ul>
           <li><a href="/about/">About us</a></li>
           <li><a href="/contact/">Contact</a></li>
@@ -280,7 +289,7 @@ def callout(title, text, primary, secondary=None):
 def build_home():
     rows = "\n".join(f'''        <li class="row">
           <span class="n" aria-hidden="true">0{i}</span>
-          <img src="/assets/{d["logo"]}" alt="{escape(d["name"])}" height="30">
+          <img src="/assets/{d["logo"]}" alt="{escape(d["name"])}" width="{logo_w(d, 30)}" height="30">
           <p><b>{escape(d["line"])}</b>{escape(d["summary"])}</p>
           <a class="link" href="/{d["slug"]}/">Explore division →</a>
         </li>''' for i, d in enumerate(DIVISIONS, 1))
@@ -355,7 +364,7 @@ def build_home():
   <section class="paper contact-center" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <p class="eyebrow">Contact</p>
-      <h2 id="contact-title">Let's build something <em>meaningful.</em></h2>
+      <h2 id="contact-title">Let’s build something <em>meaningful.</em></h2>
       <p>Business enquiries, partnerships and customer support.</p>
       <a class="mail" href="mailto:hello@ariop.co.uk">hello@ariop.co.uk</a>
       <p style="margin-top:22px;font-size:15px">Or see <a class="link" href="/contact/">all contact options</a> and follow us on <a class="link" href="{LINKEDIN}" rel="noopener">LinkedIn</a>.</p>
@@ -456,9 +465,9 @@ def build_about():
     </div>
   </section>
 
-{callout("Let's build something <em style='color:#fff'>together.</em>", "Tell us what you are working on and the right division will get back to you.", ("Contact us", "/contact/"), ("Explore our businesses", "/#businesses"))}'''
+{callout("Let’s build something <em style='color:#fff'>together.</em>", "Tell us what you are working on and the right division will get back to you.", ("Contact us", "/contact/"), ("Explore our businesses", "/#businesses"))}'''
     body = body.replace("<em style='color:#fff'>", '<em style="color:#FFB3A3">')
-    page("/about/", "About us", "Ariop Group's mission, vision, values and how the group works.", "about", body)
+    page("/about/", "About us", "Ariop Group’s mission, vision, values and how the group works.", "about", body)
 
 
 # ---------------------------------------------------------------- Divisions
@@ -480,14 +489,14 @@ def build_division(d):
     body = f'''  <div class="wrap">
     <div class="div-hero">
       <div>
-        <img class="brandmark" src="/assets/{d["logo"]}" alt="{escape(d["name"])}" height="38">
+        <img class="brandmark" src="/assets/{d["logo"]}" alt="{escape(d["name"])}" width="{logo_w(d, 38)}" height="38">
         <h1>{d["h1"]}</h1>
         <p class="lead" style="margin-top:22px">{escape(d["lead"])}</p>
         <div class="btns"><a class="btn" href="{cta_href}">{escape(d["cta"][0])}</a><a class="btn ghost" href="{d["cta2"][1]}">{escape(d["cta2"][0])}</a></div>
         <span class="status">{escape(d["launch"])}</span>
       </div>
       <div class="panel">
-        <h3>{escape(d["panel_title"])}</h3>
+        <h2>{escape(d["panel_title"])}</h2>
         <ul>
 {panel}
         </ul>
@@ -534,7 +543,7 @@ def build_division(d):
          og_title=f'{d["name"]} · {d["line"]}')
 
 
-# ---------------------------------------------------------------- Data & AI (Bea's own copy, 29 Nov 2026)
+# ---------------------------------------------------------------- Data & AI (Bea’s own copy, 29 Nov 2026)
 def build_data_ai(d):
     call = mailto(d["email"], "Free 20-minute call")
     services = [
@@ -551,7 +560,7 @@ def build_data_ai(d):
         ("Data Clinic", "£95 / $150 / C$195", "One hour on one data question."),
     ]
     steps = [
-        ("A free 20-minute call", "You don't need to share any data."),
+        ("A free 20-minute call", "You don’t need to share any data."),
         ("A written proposal", "With a fixed price, within 3 working days."),
         ("Delivery in agreed stages", "With a short check-in each week."),
         ("Handover with documentation", "So you own and understand what we built."),
@@ -570,15 +579,15 @@ def build_data_ai(d):
     body = f"""  <div class="wrap">
     <div class="div-hero">
       <div>
-        <img class="brandmark" src="/assets/{d["logo"]}" alt="{escape(d["name"])}" height="38">
+        <img class="brandmark" src="/assets/{d["logo"]}" alt="{escape(d["name"])}" width="{logo_w(d, 38)}" height="38">
         <h1>Data and AI services for <em>charities and growing companies.</em></h1>
         <p class="lead" style="margin-top:22px">We clean your data, automate your reporting and build dashboards and AI tools your team will use. Fixed scope, fixed price, agreed before we start.</p>
         <div class="btns"><a class="btn" href="{call}">Book a free 20-minute call</a><a class="btn ghost" href="#services">What we do</a></div>
         <span class="status">{escape(d["launch"])}</span>
       </div>
       <div class="panel">
-        <h3>Who we work with</h3>
-        <p style="margin:0 0 18px;color:var(--ink)">Charities and companies in the UK, US and Canada that have outgrown spreadsheets but don't need a full-time data team.</p>
+        <h2>Who we work with</h2>
+        <p style="margin:0 0 18px;color:var(--ink)">Charities and companies in the UK, US and Canada that have outgrown spreadsheets but don’t need a full-time data team.</p>
         <ul>
           <li><b>Fixed scope, fixed price</b><span>Agreed in writing before we start</span></li>
           <li><b>Remote</b><span>Working hours that suit the UK, US and Canada</span></li>
@@ -659,7 +668,7 @@ def build_contact():
     body = f'''  <div class="wrap">
     <div class="page-hero">
       <p class="eyebrow">Contact</p>
-      <h1>Let's build something <em>meaningful.</em></h1>
+      <h1>Let’s build something <em>meaningful.</em></h1>
       <p class="lead">For enquiries, partnerships or customer support, email the team that fits best and we will reply as soon as we can. We work with customers in the UK, US and Canada.</p>
       <a class="mail" href="mailto:hello@ariop.co.uk">hello@ariop.co.uk</a>
     </div>
@@ -712,9 +721,9 @@ def build_privacy():
       <h2>How long we keep it</h2>
       <p>Enquiry emails for up to 2 years; customer records for as long as the law requires (normally 6 years for financial records).</p>
       <h2>Your rights</h2>
-      <p>You can ask to see, correct or delete your information, or object to how we use it, by emailing <a href="mailto:legal@ariop.co.uk">legal@ariop.co.uk</a>. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>.</p>
+      <p>You can ask to see, correct or delete your information, or object to how we use it, by emailing <a href="mailto:legal@ariop.co.uk">legal@ariop.co.uk</a>. You can also complain to the Information Commissioner’s Office at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>.</p>
       <h2>Hosting</h2>
-      <p>This website is hosted by GitHub Pages, which may log visitors' IP addresses for security purposes.</p>
+      <p>This website is hosted by GitHub Pages, which may log visitors’ IP addresses for security purposes.</p>
       <h2>Changes</h2>
       <p>We will update this notice when our services change, for example when shops or sign-up forms go live, and change the date above.</p>
     </div>
@@ -726,7 +735,7 @@ def build_404():
     body = '''  <div class="wrap">
     <div class="page-hero" style="padding-bottom:120px">
       <p class="eyebrow">Page not found</p>
-      <h1>This page <em>doesn't exist.</em></h1>
+      <h1>This page <em>doesn’t exist.</em></h1>
       <p class="lead">The link may be old or mistyped.</p>
       <div class="btns"><a class="btn" href="/">Go to the homepage</a><a class="btn ghost" href="/contact/">Contact us</a></div>
     </div>

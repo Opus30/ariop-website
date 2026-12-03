@@ -8,7 +8,7 @@ colors:
   on-primary: "#FFFFFF"
   secondary: "#FF6A4D"
   secondary-hover: "#FF7F66"
-  secondary-text: "#D94A2E"
+  secondary-text: "#C24127"
   on-secondary: "#1A1C3D"
   ink: "#1A1C3D"
   muted: "#5D6080"
@@ -156,7 +156,7 @@ Audience: organisations and buyers in the UK (primary), the US and Canada. The s
 ## Colors
 
 - **Indigo (#23277A)** is the brand colour: buttons, links, the band under the hero, accent cards, callouts and the italic words in headings. Darker Indigo (#1A1D5E) is its hover state.
-- **Coral (#FF6A4D)** is the single accent: focus rings, the dot in status pills, the active-page underline and the main button on Indigo backgrounds. On light backgrounds, Coral **text** uses the darker #D94A2E so it passes contrast (eyebrows, numbers like 01, 02).
+- **Coral (#FF6A4D)** is the single accent: focus rings, the dot in status pills, the active-page underline and the main button on Indigo backgrounds. On light backgrounds, Coral **text** uses the darker #C24127 (eyebrows, numbers like 01, 02, status pills). It meets WCAG AA contrast for small text on warm white (4.9:1), white (5.2:1) and Peach (4.7:1); bright Coral #FF6A4D does not, so it is never used for text on light backgrounds.
 - **Ink (#1A1C3D)** is body text and also the **Night** footer background.
 - **Muted (#5D6080)** is secondary text: leads, descriptions, table values.
 - **Warm white (#FBFAF7)** is the page background; **white (#FFFFFF)** is for cards and alternate "paper" sections; **Line (#E4E2DC)** is every hairline rule and card border.
@@ -211,7 +211,7 @@ Motion is minimal: colour changes on hover, underlines on links, smooth scrollin
 **Do**
 
 - Reuse the tokens above and the classes in `styles.css`.
-- Keep text contrast at WCAG AA or better (use #D94A2E, not #FF6A4D, for coral text on light backgrounds).
+- Keep text contrast at WCAG AA or better (use #C24127, not #FF6A4D, for coral text on light backgrounds).
 - Keep pages fast and dependency-free: static HTML from `tools/build_site.py`, one stylesheet, one small script.
 - Check changes with screenshots at desktop and phone widths (`npm run screenshots`).
 
