@@ -6,3 +6,5 @@ Website of Ariop Group Limited, served by GitHub Pages from `main`.
 - Shared styles: `styles.css`. Menu script: `site.js`.
 - Logos in `assets/` are the official brand files: never redraw or recolour them.
 - Fonts in `fonts/` are self-hosted (SIL Open Font License).
+- Design rules: `DESIGN.md`. Notes for Claude: `CLAUDE.md`. Claude skills: `.claude/skills/`.
+- Screenshots of every page (desktop and phone): `npm install`, then `npm run screenshots` (this folder) or `npm run screenshots:live` (ariop.co.uk). Pictures land in `screenshots/`.

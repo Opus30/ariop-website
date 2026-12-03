@@ -1,0 +1,5 @@
+node_modules/
+screenshots/
+.playwright-cli/
+.taste-skill/
+test-results/
