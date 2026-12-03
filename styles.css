@@ -5,12 +5,13 @@
 
 :root{
   --bg:#FBFAF7; --paper:#FFFFFF; --ink:#1A1C3D; --muted:#5D6080; --line:#E4E2DC;
-  --indigo:#23277A; --indigo-dark:#1A1D5E; --coral:#FF6A4D; --coral-text:#D94A2E; --peach:#FFF1EC; --night:#1A1C3D;
+  --indigo:#23277A; --indigo-dark:#1A1D5E; --coral:#FF6A4D; --coral-text:#C24127; --peach:#FFF1EC; --night:#1A1C3D;
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;font-size:16px}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -75,7 +76,7 @@ footer .footer-logo .logo-group{font-size:25.5px;color:#C9CBEF;margin-top:-2px}
 .status{display:inline-flex;align-items:center;gap:8px;background:var(--peach);color:var(--coral-text);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;margin-top:22px}
 .status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral)}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:30px}
-.panel h3{font-family:var(--sans);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 14px}
+.panel h2{font-family:var(--sans);font-size:13px;line-height:1.25;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 14px}
 .panel ul{margin:0;padding:0;list-style:none}
 .panel li{padding:10px 0;border-top:1px solid var(--line)}
 .panel li:first-child{border-top:0;padding-top:0}
@@ -188,7 +189,7 @@ footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
 footer .brand img{height:28px;width:auto}
 footer p{margin:2px 0}
 footer strong{color:#fff;font-weight:600}
-footer h4{color:#fff;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px;font-weight:600}
+footer h2{font-family:var(--sans);line-height:1.65;color:#fff;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px;font-weight:600}
 footer ul{list-style:none;margin:0;padding:0}
 footer li{margin:0 0 8px}
 footer a{color:#E3E4F5;text-decoration:none}
@@ -221,6 +222,8 @@ footer .base{border-top:1px solid #33365E;margin-top:40px;padding-top:22px;displ
   section{padding:70px 0}
   footer .cols{grid-template-columns:1fr 1fr}
   footer .brand{grid-column:1 / -1}
+  footer li{margin:0}
+  footer li a{display:inline-block;padding:4px 0}
 }
 @media (max-width:640px){
   .wrap{padding:0 20px}
